@@ -11,28 +11,27 @@
 class Solution {
 public:
     ListNode* mergeInBetween(ListNode* list1, int a, int b, ListNode* list2) {
-        int i = 0;
-        ListNode* temp1 = list1;
-        while(i < a-1) {
+        ListNode* start = list1;
+        int i = 1;
+        while(i < a) {
+            start = start->next;
             i++;
-            temp1 = temp1->next;
         }
 
-        ListNode* lastJoin = temp1;
-        temp1 = temp1->next;
+        ListNode* end = start->next;
 
-        while(i < b) {
+        while(i <= b) {
+            end = end->next;
             i++;
-            temp1 = temp1->next;
         }
 
-        ListNode* temp2 = list2;
-        while(temp2->next) {
-            temp2 = temp2->next;
+        start->next = list2;
+
+        while(start->next != nullptr) {
+            start = start->next;
         }
 
-        lastJoin->next = list2;
-        temp2->next = temp1;
+        start->next = end;
 
         return list1;
     }
