@@ -1,8 +1,6 @@
 class Solution {
 public:
     int maximumCandies(vector<int>& candies, long long k) {
-        sort(candies.begin(), candies.end());
-
         long long sum = 0;
         for(int candy : candies) sum += candy;
 
