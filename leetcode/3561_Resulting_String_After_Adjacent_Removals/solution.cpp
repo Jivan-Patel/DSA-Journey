@@ -4,12 +4,11 @@ public:
         string res = "";
 
         for (char c : s) {
-            if (!res.empty() && ((abs(res.back() - c) == 1) ||
-                (c == 'a' && res.back() == 'z') || c == 'z' && res.back() == 'a')) {
+            if (!res.empty() && 
+                ((abs(res.back() - c) == 1) || (abs(res.back() - c) == 'z' - 'a'))) {
                 res.pop_back();
             }
-            else
-                res.push_back(c);
+            else res.push_back(c);
         }
 
         return res;
