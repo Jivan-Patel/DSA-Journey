@@ -11,18 +11,20 @@
  */
 class Solution {
     vector<int> nodes;
-    void travel(TreeNode* root) {
-        if(root == nullptr) return;
+    void travel(TreeNode* root, int k) {
+        if(root == nullptr || nodes.size() == k) return;
 
-        if(root->left) travel(root->left);
+        if(root->left) travel(root->left, k);
+        if(nodes.size() == k) return;
+
         nodes.push_back(root->val);
-
-        if(root->right) travel(root->right);
+        
+        if(root->right) travel(root->right, k);
     }
 public:
     int kthSmallest(TreeNode* root, int k) {
-        travel(root);
+        travel(root, k);
 
-        return nodes[k - 1];
+        return nodes.back();
     }
 };
