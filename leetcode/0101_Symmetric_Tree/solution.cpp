@@ -12,13 +12,12 @@
 class Solution {
     bool checkSymmentric(deque<TreeNode*> q) {
         while(q.size() > 1) {
-            if(q.front()->val != q.back()->val) {
-                cout << q.front()->val << " " << q.back()->val;
-                return false;
-            }
+            if(q.front()->val != q.back()->val) return false;
+
             q.pop_front();
             q.pop_back();
         }
+        
         return true;
     }
 public:
