@@ -1,14 +1,16 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-        set <int> track;
-        for(int bulb : bulbs) {
-            if(track.count(bulb)) track.erase(bulb);
-            else track.insert(bulb);
+        vector<bool> state(100, false);
+        for(int i = 0; i < bulbs.size(); i++) {
+            state[bulbs[i] - 1] = !state[bulbs[i] - 1];
         }
-        vector<int> ans;
-        for(int bulb: track) ans.push_back(bulb);
 
-        return ans;
+        vector<int> onBulbs;
+        for(int i = 0; i < state.size(); i++) {
+            if (state[i]) onBulbs.push_back(i + 1);
+        }
+
+        return onBulbs;
     }
 };
